@@ -150,6 +150,18 @@ body {
   font-weight: 500;
 }
 
+.event-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 150ms ease;
+}
+
+.event-link:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
 /* 分页器 - 紧凑样式 */
 .pagination-container {
   margin-top: 12px;

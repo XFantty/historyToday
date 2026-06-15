@@ -202,13 +202,17 @@ class TodayInHistory {
     const year = event.year || '未知';
     const text = event.text || '暂无描述';
     const category = event.category || '历史事件';
+    // 构建搜索关键词
+    const searchKeyword = encodeURIComponent(`${year} ${text.substring(0, 20)}`);
+    const searchUrl = `https://www.baidu.com/s?wd=${searchKeyword}`;
 
     return `
-      <article class="event-card">
+      <article class="event-card" data-url="${searchUrl}">
         <div class="event-year">📌 ${year}</div>
         <div class="event-title">${text}</div>
         <div class="event-meta">
           <span class="event-category">🏷️ ${category}</span>
+          <a href="${searchUrl}" target="_blank" class="event-link" onclick="event.stopPropagation();">🔍 查看详情</a>
         </div>
       </article>
     `;
