@@ -202,17 +202,20 @@ class TodayInHistory {
     const year = event.year || '未知';
     const text = event.text || '暂无描述';
     const category = event.category || '历史事件';
-    // 构建搜索关键词
-    const searchKeyword = encodeURIComponent(`${year} ${text.substring(0, 20)}`);
-    const searchUrl = `https://www.baidu.com/s?wd=${searchKeyword}`;
+    // 提取关键词（取事件描述中的关键名词）
+    const keyword = encodeURIComponent(text.substring(0, 15));
+    // 优先使用百度百科搜索
+    const baikeUrl = `https://baike.baidu.com/search?word=${keyword}`;
+    // 备用维基百科
+    const wikiUrl = `https://zh.wikipedia.org/wiki/${keyword}`;
 
     return `
-      <article class="event-card" data-url="${searchUrl}">
+      <article class="event-card">
         <div class="event-year">📌 ${year}</div>
         <div class="event-title">${text}</div>
         <div class="event-meta">
           <span class="event-category">🏷️ ${category}</span>
-          <a href="${searchUrl}" target="_blank" class="event-link" onclick="event.stopPropagation();">🔍 查看详情</a>
+          <a href="${baikeUrl}" target="_blank" class="event-link" onclick="event.stopPropagation();">📖 百度百科</a>
         </div>
       </article>
     `;
