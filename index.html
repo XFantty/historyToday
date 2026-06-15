@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>历史上的今天</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>📅 历史上的今天</h1>
+      <div class="date-picker">
+        <button class="date-nav-btn" id="prevDay">◀</button>
+        <input type="text" id="dateInput" class="date-input" readonly placeholder="选择日期">
+        <button class="date-nav-btn" id="nextDay">▶</button>
+      </div>
+    </header>
+    <main class="main">
+      <div id="eventsContainer" class="events-container">
+        <!-- 事件卡片将在这里渲染 -->
+      </div>
+      <div id="paginationContainer" class="pagination-container">
+        <!-- 分页器将在这里渲染 -->
+      </div>
+    </main>
+  </div>
+  <!-- 日历面板（初始隐藏） -->
+  <div id="calendarPanel" class="calendar-panel hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
