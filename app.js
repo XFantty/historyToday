@@ -202,12 +202,17 @@ class TodayInHistory {
     const year = event.year || '未知';
     const text = event.text || '暂无描述';
     const category = event.category || '历史事件';
-    // 提取关键词（取事件描述中的关键名词）
-    const keyword = encodeURIComponent(text.substring(0, 15));
-    // 优先使用百度百科搜索
-    const baikeUrl = `https://baike.baidu.com/search?word=${keyword}`;
-    // 备用维基百科
-    const wikiUrl = `https://zh.wikipedia.org/wiki/${keyword}`;
+
+    // 从描述中提取关键名词作为百科词条
+    // 去掉句号、逗号等，取前几个关键词
+    const keywords = text.replace(/[，。！？、：；""''（）]/g, ' ').split(' ').filter(w => w.length > 2);
+    const mainKeyword = keywords[0] || text.substring(0, 10);
+    const encodedKeyword = encodeURIComponent(mainKeyword);
+
+    // 百度百科直接词条（如果词条不存在会显示搜索页）
+    const baikeUrl = `https://baike.baidu.com/item/${encodedKeyword}`;
+    // 维基百科备用
+    const wikiUrl = `https://zh.wikipedia.org/wiki/${encodedKeyword}`;
 
     return `
       <article class="event-card">
